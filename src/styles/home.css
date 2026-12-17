@@ -1,0 +1,64 @@
+:root { --bar: 5rem; }
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: #080b14da; backdrop-filter: blur(18px);
+  border-bottom: 1px solid #ffffff10;
+}
+.bar, .brand, .bar nav, .actions, .role, .scroll, .hero ul { display: flex; align-items: center; }
+.bar { height: var(--bar); justify-content: space-between; }
+.bar a, .scroll { text-decoration: none; }
+.brand { white-space: nowrap; font: 700 1.25rem var(--heading); text-transform: uppercase; letter-spacing: .025em; }
+.bar nav { gap: clamp(1rem,2.5vw,2.5rem); }
+.bar nav a { position: relative; color: #b5bfd1; padding: .85rem 0; font-size: .9rem; transition: color var(--feedback); }
+.bar nav a:hover, .bar nav a[aria-current] { color: white; }
+.bar nav span { position: absolute; bottom: 4px; left: 0; width: 100%; height: 2px; background: var(--blue); box-shadow: 0 0 10px #358aff99; }
+.toggle { display:none; }
+.talk { color: #e7f4ff; background: #3180ff12; border-color: #397eda; min-height: 42px; padding: .55rem 1rem; }
+.talk:hover { background: #2563eb44; }
+main section { scroll-margin-top: var(--bar); }
+#home {
+  overflow: clip;
+  background: radial-gradient(ellipse 36% 58% at 76% 47%,#1147ad42,transparent),
+    radial-gradient(ellipse 22% 35% at 85% 45%,#05daff14,transparent),
+    linear-gradient(#739aff07 1px, transparent 1px) 0 0/64px 64px,
+    linear-gradient(90deg,#739aff07 1px, transparent 1px) 0 0/64px 64px;
+}
+.hero { min-height: calc(100svh - var(--bar) - 1px); position: relative; display: grid; align-items: center; padding-block: 4rem 6rem; }
+.copy { position: relative; z-index: 1; width: 56%; }
+.role, .scroll { text-transform: uppercase; font-size: .75rem; letter-spacing: .15em; font-weight: 600; gap: .8rem; }
+.role { color: #61dafa; }
+.role::before { content: ''; width: 2rem; height: 2px; background: var(--cyan); }
+h1 { font-size: clamp(2rem,4.78vw,4rem); line-height: 1.08; letter-spacing: -.055em; margin-block: 1.35rem; text-wrap: initial; }
+.copy p { max-width: 33em; font-size: clamp(1rem,1.24vw,1.12rem); color: #acb9cf; }
+.actions { flex-wrap: wrap; gap: .9rem; margin: 2rem 0; }
+.actions a { gap: .85rem; min-height: 50px; border-radius: 8px; }
+.actions .button--secondary { border-color: #384961; }
+.hero ul { list-style: none; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
+.hero li { color: #becbe1; background: #111b2ca6; border: var(--border); padding: .26rem .68rem; font-size: .78rem; border-radius: var(--radius-sm); }
+.knot { position: absolute; width: 51%; right: -3%; top: 50%; translate: 0 -53%; mix-blend-mode: screen; }
+.knot img { width: 100%; }
+.scroll { position: absolute; bottom: 1rem; justify-self: center; color: var(--muted); font-size: .63rem; flex-direction: column; gap: .25rem; padding: .4rem; }
+.scroll:hover, .scroll svg { color: var(--cyan); }
+@media (width < 60rem) {
+  :root { --bar: 4.25rem; }
+  .toggle { display: grid; place-items: center; background: none; border: 0; width: 44px; height: 44px; order: 3; }
+  .talk { margin-left: auto; margin-right: .5rem; }
+  .bar nav { position: absolute; inset: 100% 0 auto; background: #090e1bfC; padding: 1rem var(--gutter); align-items: start; flex-direction: column; gap: 0; max-height: calc(100dvh - var(--bar)); overflow: auto; }
+  .bar nav[inert] { pointer-events: none; }
+  .toggle[aria-expanded=false] + nav:not([inert]) { visibility: hidden; }
+  .role { font-size: .65rem; }
+}
+@media (width < 50rem) {
+  .hero { padding-block: 3rem 5rem; }
+  .copy { width: 100%; }
+  h1 { font-size: min(9vw,3.6rem); }
+  .knot { position: static; translate: none; width: min(100%,25rem); justify-self: center; margin-top: 1rem; }
+  #home { background-position: center bottom; }
+  .brand { font-size: clamp(.9rem, 4.5vw, 1.15rem); }
+  .talk { padding-inline: .5rem; font-size: .8rem; margin-right: 0; }
+  .actions { gap: .6rem; margin-block: 1.5rem; }
+  .actions a { flex: 1 1 auto; padding-inline: .6rem; font-size: .82rem; gap: .45rem; }
+  .role { letter-spacing: .09em; }
+}
+@media (forced-colors: active) { .bar nav span { background: Highlight; } }
+

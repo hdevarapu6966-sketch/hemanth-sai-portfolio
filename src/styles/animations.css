@@ -1,0 +1,37 @@
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --feedback: 180ms var(--motion-ease);
+  --lift: 240ms var(--motion-ease);
+  --media-motion: 400ms var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .button, .toggle {
+    transition: transform var(--feedback), background-color var(--feedback), border-color var(--feedback);
+  }
+  .scroll, .footer-row a, .contact-copy a { transition: color var(--feedback); }
+  .enquiry :is(input, textarea, select) { transition: border-color var(--feedback); }
+  .enquiry :is(input, textarea, select):focus-visible { border-color: var(--cyan); }
+  @media (hover: hover) and (min-width: 48rem) {
+    .button:hover:not(:disabled) { transform: translateY(-2px); }
+    .skill-card:hover, .service-card:hover { translate: 0 -3px; }
+    .about-highlights details:hover { box-shadow: 0 6px 22px #327fff16; }
+  }
+  .button:active:not(:disabled), .toggle:active, .skill-options button:active, .case-filters button:active {
+    transform: scale(.98);
+  }
+}
+
+/* Keyboard focus must be visible even during a delayed reveal. */
+:is(.case, .skill-card, .service-card, .about-story, .about-highlights details, .contact-copy, .copy > div):focus-within {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

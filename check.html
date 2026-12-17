@@ -1,0 +1,9 @@
+<style>body{margin:0}iframe{border:0;transform-origin:0 0;position:absolute}</style>
+<script type="module">
+for(const [w,h,x] of [[1440,900,0],[820,1100,590],[390,940,930]]){
+ const frame=document.createElement('iframe')
+ frame.style.cssText='left:'+x+'px;transform:scale(.4)'
+ frame.width=w;frame.height=h;frame.src='/'
+ document.body.append(frame)
+}
+</script>
